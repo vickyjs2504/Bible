@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holy Bible - Reader</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="app-header">
+        <div>
+            <h1>Holy Bible</h1>
+            <p>Read the Word of God - Chapter by Chapter</p>
+        </div>
+        <div class="header-actions">
+            <button id="manage-bookmarks-btn" class="btn primary">My Bookmarks</button>
+            <button id="mobile-menu-toggle" class="btn secondary mobile-only">☰ Menu</button>
+        </div>
+    </header>
+
+    <main class="layout">
+        <section class="panel books-panel">
+            <div class="panel-header">
+                <h2>Bible Books</h2>
+                <input type="search" id="books-search" placeholder="Search by book or chapter..." />
+            </div>
+            <div class="testament-tabs">
+                <button class="testament-tab active" data-testament="old">Old Testament</button>
+                <button class="testament-tab" data-testament="new">New Testament</button>
+            </div>
+            <div id="books-list" class="books-list">
+                <!-- Books and chapters populated by JS -->
+            </div>
+        </section>
+
+        <section class="panel reading-panel">
+            <div class="panel-header">
+                <h2 id="reading-title">Select a Chapter</h2>
+                <div class="reading-actions">
+                    <button id="add-bookmark-btn" class="btn ghost" style="display:none;">Bookmark</button>
+                    <button id="add-note-btn" class="btn ghost" style="display:none;">Add Note</button>
+                </div>
+            </div>
+            <div id="chapter-images" class="chapter-images" style="display:none;"></div>
+            <div id="chapter-content" class="chapter-content">
+                <p class="empty-state">Select a chapter from the menu to start reading.</p>
+            </div>
+            <div class="chapter-navigation" style="display:none;">
+                <button id="prev-chapter-btn" class="btn ghost">← Previous</button>
+                <button id="next-chapter-btn" class="btn ghost">Next →</button>
+            </div>
+        </section>
+    </main>
+
+    <section class="panel bookmarks-panel" id="bookmarks-section" style="display:none;">
+        <div class="panel-header">
+            <h2>My Bookmarks</h2>
+            <div class="bookmarks-actions">
+                <button id="close-bookmarks-btn" class="btn ghost">Close</button>
+            </div>
+        </div>
+        <div id="bookmarks-list" class="bookmarks-list">
+            <!-- Bookmarks populated by JS -->
+        </div>
+    </section>
+
+    <!-- Modals -->
+    <dialog id="bookmark-modal" class="modal">
+        <form id="bookmark-form" method="dialog">
+            <header>
+                <h3 id="bookmark-modal-title">Add Bookmark</h3>
+                <button type="button" class="icon-btn" data-close>&times;</button>
+            </header>
+            <label>
+                Chapter Reference
+                <input type="text" id="bookmark-reference" readonly />
+            </label>
+            <label>
+                Note (Optional)
+                <textarea id="bookmark-note" rows="3" placeholder="Add a note about this bookmark..."></textarea>
+            </label>
+            <footer>
+                <button type="button" class="btn ghost" data-close>Cancel</button>
+                <button type="submit" class="btn primary">Save Bookmark</button>
+            </footer>
+        </form>
+    </dialog>
+
+    <dialog id="note-modal" class="modal">
+        <form id="note-form" method="dialog">
+            <header>
+                <h3 id="note-modal-title">Add Note</h3>
+                <button type="button" class="icon-btn" data-close>&times;</button>
+            </header>
+            <label>
+                Verse Reference
+                <input type="text" id="note-reference" readonly />
+            </label>
+            <label>
+                Note
+                <textarea id="note-content" rows="5" placeholder="Write your note here..." required></textarea>
+            </label>
+            <footer>
+                <button type="button" class="btn ghost" data-close>Cancel</button>
+                <button type="submit" class="btn primary">Save Note</button>
+            </footer>
+        </form>
+    </dialog>
+
+    <dialog id="image-modal" class="modal image-viewer">
+        <div class="image-viewer-content">
+            <header>
+                <h3>Chapter Image</h3>
+                <button type="button" class="icon-btn" data-close>&times;</button>
+            </header>
+            <div class="image-container">
+                <img id="modal-image" alt="Chapter Image" />
+            </div>
+            <footer>
+                <button type="button" class="btn ghost" data-close>Close</button>
+            </footer>
+        </div>
+    </dialog>
+
+    <script src="scripts.js" defer></script>
+</body>
+</html>
